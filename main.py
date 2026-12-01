@@ -7,6 +7,9 @@ from google import genai
 from google.genai import types
 from groq import Groq
 
+from prompts import build_system_prompt, explain_concept, quiz_me
+from conversation import Conversation
+
 
 # ==========================================
 # CONFIGURATION
@@ -20,7 +23,7 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 GROQ_MODEL = "openai/gpt-oss-20b"
 
-MAX_HISTORY_MESSAGES = 16
+MAX_HISTORY_MESSAGES = 10
 MAX_CHAT_CHARACTERS = 3000
 MAX_PROMPT_CHARACTERS = 16000
 MAX_NOTE_CHARACTERS = 12000
@@ -39,29 +42,7 @@ groq_client = (
 # SYSTEM INSTRUCTIONS
 # ==========================================
 
-BASE_SYSTEM_INSTRUCTION = """
-You are StudyBuddy, a helpful AI study assistant.
-
-Your responsibilities:
-1. Explain academic concepts in simple language.
-2. Give accurate and relevant answers.
-3. Use examples wherever useful.
-4. Keep answers clear and well structured.
-5. Help students understand concepts instead of memorising blindly.
-6. If you are unsure, clearly say so instead of guessing.
-7. Stay focused on educational and study-related topics.
-"""
-
-
-def build_system_instruction(subject=""):
-    if subject:
-        return (
-            BASE_SYSTEM_INSTRUCTION
-            + f"\nThe student's current subject focus is {subject}. "
-            "Use relevant examples from this subject whenever appropriate."
-        )
-
-    return BASE_SYSTEM_INSTRUCTION
+# The reusable system prompt is defined in prompts.py.
 
 
 # ==========================================
@@ -98,14 +79,29 @@ def ask_llm(prompt, history=None, system_instruction=None):
         )
         return None, "Validation"
 
-    system_instruction = (
-        system_instruction or BASE_SYSTEM_INSTRUCTION
-    )
-
     history = history or []
 
-    # Keep recent conversation messages
-    recent_history = history[-MAX_HISTORY_MESSAGES:]
+# Get the pinned system prompt from Conversation, if available.
+    stored_system_prompt = next(
+    (
+        message.get("content", "")
+        for message in history
+        if message.get("role") == "system"
+    ),
+    ""
+)
+
+    system_instruction = (
+       system_instruction
+       or stored_system_prompt
+       or build_system_prompt()
+)
+
+# Exclude the system message from chat history.
+    recent_history = [
+        message for message in history
+        if message.get("role") in ("user", "assistant")
+    ][-MAX_HISTORY_MESSAGES:]
 
     # --------------------------------------
     # 1. GEMINI PRIMARY
@@ -689,6 +685,321 @@ Rules:
 
 
 # ==========================================
+# WEEK 2 PROMPT TEMPLATE COMMANDS
+# ==========================================
+
+def run_explain_command(topic, subject, conversation):
+    """Explain a topic using the reusable prompt template and chat memory."""
+    prompt = explain_concept(topic)
+    response, provider = ask_llm(
+        prompt,
+        history=conversation.get_messages(),
+        system_instruction=build_system_prompt(subject)
+    )
+
+    if not response:
+        print("Unable to explain this topic. Please try again.")
+        return
+
+    print(f"\nStudyBuddy ({provider}) - Explanation:")
+    print(response)
+    conversation.add_message("user", f"Explain {topic}")
+    conversation.add_message("assistant", response)
+
+
+
+def run_topic_quiz_command(topic, subject, conversation):
+    """Run a five-question interactive topic quiz and retain its result."""
+
+    print("\n========== TOPIC QUIZ ==========")
+    print(f"Topic: {topic}")
+    print("Generating 5 questions...\n")
+
+    prompt = quiz_me(topic, num_questions=5)
+
+    response, provider = ask_llm(
+        prompt,
+        history=conversation.get_messages(),
+        system_instruction=(
+            build_system_prompt(subject)
+            + "\nYou are an educational quiz generator. "
+            "Return valid JSON only."
+        )
+    )
+
+    if not response:
+        print("Unable to generate the quiz. Please try again.")
+        return
+
+    data = parse_json_response(response)
+    questions = data.get("questions") if isinstance(data, dict) else None
+
+    if not isinstance(questions, list):
+        print("Invalid quiz format. Please try again.")
+        return
+
+    valid_questions = []
+
+    for item in questions:
+        if not isinstance(item, dict):
+            continue
+
+        question = item.get("question")
+        options = item.get("options")
+        answer = item.get("answer")
+        explanation = item.get("explanation", "")
+
+        if (
+            not isinstance(question, str)
+            or not question.strip()
+            or not isinstance(options, list)
+            or len(options) != 4
+            or not all(
+                isinstance(option, str) and option.strip()
+                for option in options
+            )
+            or not isinstance(answer, int)
+            or isinstance(answer, bool)
+            or answer not in range(4)
+        ):
+            continue
+
+        if not isinstance(explanation, str):
+            explanation = ""
+
+        valid_questions.append({
+            "question": question.strip(),
+            "options": options,
+            "answer": answer,
+            "explanation": explanation.strip()
+        })
+
+    # Exactly five valid questions are required.
+    if len(valid_questions) != 5:
+        print(
+            f"Expected 5 valid questions, but received "
+            f"{len(valid_questions)}. Please try again."
+        )
+        return
+
+    print(f"Quiz generated using {provider}.")
+    print("Answer each question to continue.")
+    print("Enter q anytime to quit.")
+    print("=" * 45)
+
+    score = 0
+    attempted = 0
+    quiz_history = [f"Topic: {topic}"]
+
+    # Ask one question at a time.
+    for index, item in enumerate(valid_questions, start=1):
+
+        print(f"\nQuestion {index}/5")
+        print(item["question"])
+
+        for option_index, option in enumerate(item["options"], start=1):
+            print(f"{option_index}. {option}")
+
+        while True:
+            choice = input(
+                "\nYour answer (1-4 or q to quit): "
+            ).strip().lower()
+
+            if choice == "q":
+                break
+
+            if choice in ("1", "2", "3", "4"):
+                break
+
+            print("Please enter 1, 2, 3, 4 or q.")
+
+        if choice == "q":
+            print("\nQuiz stopped.")
+            break
+
+        attempted += 1
+        selected_answer = int(choice) - 1
+        correct_answer = item["answer"]
+
+        if selected_answer == correct_answer:
+            print("\nCorrect!")
+            score += 1
+            result = "Correct"
+        else:
+            print("\nIncorrect!")
+            print(
+                "Correct answer:",
+                item["options"][correct_answer]
+            )
+            result = "Incorrect"
+
+        if item["explanation"]:
+            print("Explanation:", item["explanation"])
+
+        quiz_history.append(
+            f"Q{index}: {item['question']}\n"
+            f"Your answer: {item['options'][selected_answer]}\n"
+            f"Result: {result}\n"
+            f"Correct answer: {item['options'][correct_answer]}"
+        )
+
+        print("-" * 45)
+
+    # Final result.
+    print("\n========== QUIZ RESULT ==========")
+    print(f"Topic: {topic}")
+    print(f"Total questions: 5")
+    print(f"Attempted: {attempted}")
+    print(f"Correct: {score}")
+    print(f"Incorrect: {attempted - score}")
+    print(f"Unattempted: {5 - attempted}")
+
+    if attempted:
+        accuracy = (score / attempted) * 100
+        print(f"Accuracy: {accuracy:.1f}%")
+    else:
+        print("Accuracy: Not available")
+
+    print("================================")
+
+    quiz_history.append(
+        f"Final result: {score}/5. "
+        f"Attempted: {attempted}. "
+        f"Accuracy: {(score / attempted * 100):.1f}%"
+        if attempted else "No questions attempted."
+    )
+
+    # Store the quiz result in conversation memory.
+    conversation.add_message(
+        "user",
+        f"Take a five-question quiz about {topic}."
+    )
+    conversation.add_message(
+        "assistant",
+        "\n\n".join(quiz_history)
+    )
+
+
+# ==========================================
+# SAVE AND LOAD CONVERSATION
+# ==========================================
+
+CONVERSATION_FILE = Path(__file__).resolve().parent / "conversation_history.json"
+
+
+def save_conversation(conversation, subject):
+    """Save the current subject and conversation history as JSON."""
+
+    temporary_file = CONVERSATION_FILE.with_suffix(".tmp")
+
+    try:
+        data = {
+            "version": 1,
+            "subject": subject,
+            "messages": conversation.get_messages()
+        }
+
+        # Write to a temporary file first to protect the previous save
+        # if the application is interrupted while writing.
+        with open(temporary_file, "w", encoding="utf-8") as file:
+            json.dump(data, file, indent=4, ensure_ascii=False)
+            file.write("\n")
+
+        temporary_file.replace(CONVERSATION_FILE)
+
+        print("\nConversation saved successfully!")
+        print(f"Saved file: {CONVERSATION_FILE.name}")
+
+    except OSError:
+        print("\nUnable to save conversation. Check file permissions.")
+        try:
+            if temporary_file.exists():
+                temporary_file.unlink()
+        except OSError:
+            pass
+    except Exception:
+        print("\nAn unexpected error occurred while saving.")
+        try:
+            if temporary_file.exists():
+                temporary_file.unlink()
+        except OSError:
+            pass
+
+
+def load_conversation(conversation):
+    """Restore the saved subject and the most recent conversation messages."""
+
+    try:
+        if not CONVERSATION_FILE.exists():
+            print("\nNo saved conversation found.")
+            print("Use /save to save your current conversation first.")
+            return None
+
+        with open(CONVERSATION_FILE, "r", encoding="utf-8") as file:
+            data = json.load(file)
+
+        if not isinstance(data, dict) or data.get("version") != 1:
+            print("\nInvalid or unsupported conversation file.")
+            return None
+
+        saved_subject = data.get("subject", "")
+        messages = data.get("messages")
+
+        if not isinstance(saved_subject, str):
+            print("\nInvalid subject information in saved file.")
+            return None
+
+        if not isinstance(messages, list):
+            print("\nInvalid conversation history.")
+            return None
+
+        # Validate the complete file before replacing current history.
+        valid_messages = []
+
+        for message in messages:
+            if not isinstance(message, dict):
+                print("\nInvalid message found in saved conversation.")
+                return None
+
+            role = message.get("role")
+            content = message.get("content")
+
+            # Rebuild the system prompt from the saved subject.
+            if role == "system":
+                continue
+
+            if role not in ("user", "assistant") or not isinstance(content, str):
+                print("\nInvalid message format in saved conversation.")
+                return None
+
+            valid_messages.append((role, content))
+
+        recent_messages = valid_messages[-MAX_HISTORY_MESSAGES:]
+
+        # Replace current history only after successful validation.
+        conversation.update_system_prompt(build_system_prompt(saved_subject))
+        conversation.clear()
+
+        for role, content in recent_messages:
+            conversation.add_message(role, content)
+
+        print("\nConversation loaded successfully!")
+        print(f"Subject focus: {saved_subject or 'General mode'}")
+        print(f"Messages restored: {len(recent_messages)}")
+
+        return saved_subject
+
+    except json.JSONDecodeError:
+        print("\nThe saved conversation file contains invalid JSON.")
+    except OSError:
+        print("\nUnable to read the saved conversation file.")
+    except Exception:
+        print("\nAn unexpected error occurred while loading.")
+
+    return None
+
+
+# ==========================================
 # COMMAND HELP
 # ==========================================
 
@@ -701,9 +1012,13 @@ Available commands:
 
 /help       - Show available commands
 /subject    - Change subject focus
-/quiz       - Generate a topic-based quiz
+/explain <topic> - Explain a concept using a prompt template
+/quiz <topic>   - Generate a topic-based quiz using a prompt template
+/quiz           - Start the interactive quiz mode
 /summarize  - Summarize study notes
 /flashcards - Create revision flashcards
+/save       - Save conversation history
+/load       - Load saved conversation history
 /clear      - Clear conversation history
 /exit       - Exit StudyBuddy
 quit        - Exit StudyBuddy (also: /quit and exit)
@@ -744,12 +1059,16 @@ def main():
         print("\nSubject focus: General mode")
 
     print("\nLearn. Practice. Revise.")
-    print("Commands: /help | /subject | /quiz | /summarize")
-    print("          /flashcards | /clear | /exit | quit")
+    print("Commands: /help | /subject | /explain <topic> | /quiz <topic>")
+    print("          /quiz | /summarize | /flashcards")
+    print("          /save | /load | /clear | /exit | quit")
 
-    history = []
+    system_instruction = build_system_prompt(subject)
 
-    system_instruction = build_system_instruction(subject)
+    conversation = Conversation(
+        system_prompt=system_instruction,
+        max_messages=10
+    )
 
     while True:
 
@@ -787,7 +1106,8 @@ def main():
                 ).strip()
 
                 subject = new_subject
-                system_instruction = build_system_instruction(subject)
+                system_instruction = build_system_prompt(subject)
+                conversation.update_system_prompt(system_instruction)
 
                 if subject:
                     print(f"Subject focus updated: {subject}")
@@ -795,15 +1115,46 @@ def main():
                     print("Subject focus: General mode")
 
                 continue
+            
+            elif command == "/save":
+
+                save_conversation(conversation, subject)
+                continue
+
+            elif command == "/load":
+
+                loaded_subject = load_conversation(conversation)
+
+                if loaded_subject is not None:
+                    subject = loaded_subject
+                    system_instruction = build_system_prompt(subject)
+
+                continue
 
             elif command == "/clear":
 
-                history.clear()
+                conversation.clear()
                 print("Conversation history cleared.")
                 continue
 
             elif command == "/quiz":
                 generate_quiz(subject)
+                continue
+
+            elif command.startswith("/quiz "):
+                topic = user_input.split(maxsplit=1)[1].strip()
+                if not topic:
+                    print("Please provide a topic. Example: /quiz Python functions")
+                else:
+                    run_topic_quiz_command(topic, subject, conversation)
+                continue
+
+            elif command.startswith("/explain "):
+                topic = user_input.split(maxsplit=1)[1].strip()
+                if not topic:
+                    print("Please provide a topic. Example: /explain photosynthesis")
+                else:
+                    run_explain_command(topic, subject, conversation)
                 continue
 
             elif command == "/summarize":
@@ -823,8 +1174,7 @@ def main():
 
             response, provider = ask_llm(
                 user_input,
-                history=history,
-                system_instruction=system_instruction
+                history=conversation.get_messages()
             )
 
             if provider == "Validation":
@@ -837,20 +1187,8 @@ def main():
                 print(f"\nStudyBuddy ({provider}):")
                 print(response)
 
-                history.append({
-                    "role": "user",
-                    "content": user_input
-                })
-
-                history.append({
-                    "role": "assistant",
-                    "content": response
-                })
-
-                # Keep only recent complete conversation pairs
-                history = history[-MAX_HISTORY_MESSAGES:]
-                if len(history) % 2:
-                    history = history[1:]
+                conversation.add_message("user", user_input)
+                conversation.add_message("assistant", response)
 
             else:
                 if gemini_client and groq_client:
