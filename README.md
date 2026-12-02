@@ -19,7 +19,7 @@ The application combines AI-powered explanations, interactive quizzes, note summ
 - **Summarizer:** Convert study notes into concise summaries, detailed summaries, bullet points, or definitions.
 - **Flashcards:** Generate question-and-answer cards for revision.
 - **Save and Load:** Save conversation history locally and restore it in a later session.
-- **Automatic Provider Fallback:** Switch to Groq when Gemini cannot complete a request.
+- **Automatic Provider Fallback:** Switch to Groq when Gemini cannot complete a request and fallback is available.
 - **Input Validation and Error Handling:** Handle invalid inputs and provider-related errors.
 
 ## Technologies Used
@@ -44,12 +44,11 @@ StudyBuddy/
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
-├── .env
 │
 └── conversation_history.json  (created locally when saving)
 ```
 
-**Note:** The `.env` file stores API credentials and must never be committed to GitHub. The virtual environment, Python cache files, and local conversation history are also excluded using `.gitignore`.
+**Note:** The `.env` file stores API credentials and is created locally. It must never be committed to GitHub. The virtual environment, Python cache files, and local conversation history are also excluded using `.gitignore`.
 
 ## Requirements
 
@@ -189,7 +188,7 @@ StudyBuddy maintains conversation context using a dedicated `Conversation` class
 - A system prompt defines the assistant's behavior.
 - User and assistant messages are stored with their respective roles.
 - Recent conversation messages are included when generating responses.
-- The conversation history is limited to the latest 10 messages, while retaining the system prompt.
+- The conversation history retains the latest 10 user and assistant messages while preserving the system prompt.
 - `/clear` resets the current conversation.
 - `/save` and `/load` provide local conversation persistence.
 
