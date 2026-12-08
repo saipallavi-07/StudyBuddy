@@ -1,35 +1,1189 @@
 # Java Study Notes
 
-## What is Java?
-Java is a high-level, object-oriented programming language. It is platform-independent because Java code runs on the Java Virtual Machine (JVM).
+## 1. Introduction to Java
 
-## Features of Java
-1. Simple – Java syntax is easy to understand.
-2. Object-Oriented – Java uses classes and objects.
-3. Platform Independent – Java bytecode can run on different operating systems using JVM.
-4. Secure – Java provides security features.
-5. Robust – Java supports exception handling and memory management.
+Java is a high-level, object-oriented, class-based programming language. It was developed by James Gosling and his team at Sun Microsystems and released in 1995. Java is widely used for developing desktop applications, web applications, enterprise software, and Android applications.
 
-## What is JVM?
-JVM stands for Java Virtual Machine. It executes Java bytecode and makes Java platform-independent.
+Java is known for its platform independence, security, reliability, and object-oriented programming features.
 
-## What is OOP?
-OOP stands for Object-Oriented Programming. It organizes programs using classes and objects.
+Java follows the principle "Write Once, Run Anywhere" (WORA). This means that compiled Java bytecode can run on different operating systems when a compatible Java Virtual Machine is available.
 
-## Four Pillars of OOP
-1. Encapsulation – Wrapping data and methods into a single unit.
-2. Inheritance – One class acquiring properties and methods of another class.
-3. Polymorphism – One method or interface having different behaviours.
-4. Abstraction – Hiding implementation details and showing essential features.
+### Applications of Java
 
-## What is a Class?
-A class is a blueprint used to create objects.
+1. Web Development – Java is used to build server-side web applications.
+2. Android Development – Java has been widely used for developing Android applications.
+3. Enterprise Applications – Java is used in banking, business, and large-scale software systems.
+4. Desktop Applications – Java supports graphical desktop applications.
+5. Cloud Applications – Java is used to develop scalable cloud-based services.
+6. Scientific Applications – Java can be used for mathematical and scientific computing.
+7. Distributed Systems – Java supports applications that communicate across multiple computers.
 
-## What is an Object?
-An object is an instance of a class. It has state and behaviour.
+### Advantages of Java
 
-## What is Inheritance?
-Inheritance allows one class to reuse the properties and methods of another class. In Java, the extends keyword is used for class inheritance.
+- Platform-independent bytecode.
+- Object-oriented programming support.
+- Automatic memory management.
+- Strong exception-handling mechanism.
+- Built-in security features.
+- Multithreading support.
+- Large standard library.
+- Large developer community.
 
-## What is Polymorphism?
-Polymorphism means many forms. Method overloading and method overriding are examples of polymorphism in Java.
+## 2. Features of Java
+
+Java provides several features that make it useful for application development.
+
+### 1. Simple
+
+Java has a syntax influenced by C and C++. It removes several complex features such as explicit pointer arithmetic and manual memory deallocation.
+
+### 2. Object-Oriented
+
+Java organizes programs using classes and objects. It supports inheritance, encapsulation, polymorphism, and abstraction.
+
+### 3. Platform Independent
+
+Java source code is compiled into bytecode. This bytecode can run on any operating system with a compatible JVM.
+
+### 4. Secure
+
+Java provides features such as bytecode verification, access control, and runtime security mechanisms to help develop secure applications.
+
+### 5. Robust
+
+Java supports exception handling, strong type checking, and automatic memory management. These features help reduce common programming errors.
+
+### 6. Multithreaded
+
+Java supports multithreading, which allows multiple threads to execute within a program.
+
+### 7. Portable
+
+Java provides consistent behavior across supported platforms through its runtime environment and standard libraries.
+
+### 8. High Performance
+
+Java uses Just-In-Time (JIT) compilation to optimize frequently executed code during runtime.
+
+## 3. Java Architecture
+
+Java architecture describes how Java source code is compiled and executed.
+
+The main stages are:
+
+1. Writing Source Code – The programmer writes Java code in a `.java` file.
+2. Compilation – The Java compiler converts source code into bytecode.
+3. Bytecode Generation – The compiler creates a `.class` file.
+4. Execution – The JVM loads and executes the bytecode.
+5. Runtime Management – The JVM manages memory and other runtime operations.
+
+Example:
+
+```java
+class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello Java");
+    }
+}
+```
+
+Save the program as `Hello.java`.
+
+Compile:
+
+```bash
+javac Hello.java
+```
+
+Run:
+
+```bash
+java Hello
+```
+
+Output:
+
+```text
+Hello Java
+```
+
+### Components of Java Architecture
+
+- JDK – Java Development Kit, which contains tools required to develop Java applications.
+- JRE – Java Runtime Environment, which provides the runtime components needed to run Java applications.
+- JVM – Java Virtual Machine, which executes Java bytecode.
+
+## 4. What is JVM?
+
+JVM stands for Java Virtual Machine. It is an abstract machine that executes Java bytecode.
+
+The JVM makes Java platform-independent because the same bytecode can be executed on different operating systems that have compatible JVM implementations.
+
+### Main Responsibilities of JVM
+
+1. Loads compiled Java class files.
+2. Verifies bytecode before execution.
+3. Executes Java bytecode.
+4. Manages memory.
+5. Performs garbage collection.
+6. Handles runtime exceptions.
+
+### JVM Components
+
+#### 1. Class Loader
+
+The class loader loads required class files into memory.
+
+#### 2. Runtime Data Areas
+
+The JVM provides memory areas for storing class information, objects, method data, and thread execution information.
+
+#### 3. Execution Engine
+
+The execution engine executes bytecode using interpretation and Just-In-Time compilation.
+
+#### 4. Garbage Collector
+
+The garbage collector automatically identifies and reclaims memory occupied by objects that are no longer reachable.
+
+### Difference Between JDK, JRE, and JVM
+
+| JDK | JRE | JVM |
+|---|---|---|
+| Java Development Kit | Java Runtime Environment | Java Virtual Machine |
+| Used for developing Java programs | Provides runtime components | Executes bytecode |
+| Includes development tools | Includes JVM and runtime libraries | Provides bytecode execution |
+| Development environment | Runtime environment | Execution engine |
+
+Modern Java distributions may package runtime components differently, but these terms describe their traditional roles.
+
+## 5. Java Variables
+
+A variable is a named memory location used to store data in a program.
+
+Every Java variable must have a declared data type.
+
+### Variable Declaration
+
+Syntax:
+
+```java
+dataType variableName = value;
+```
+
+Example:
+
+```java
+class Variables {
+    public static void main(String[] args) {
+        String name = "Pallavi";
+        int age = 20;
+        double marks = 85.5;
+
+        System.out.println(name);
+        System.out.println(age);
+        System.out.println(marks);
+    }
+}
+```
+
+### Types of Variables
+
+#### 1. Local Variable
+
+A local variable is declared inside a method, constructor, or block. It can be accessed only within its declared scope.
+
+#### 2. Instance Variable
+
+An instance variable is declared inside a class but outside methods. Every object has its own copy of instance variables.
+
+#### 3. Static Variable
+
+A static variable belongs to the class rather than individual objects. It is shared among instances of that class.
+
+Example:
+
+```java
+class Student {
+    String name;
+    static String college = "ABC College";
+
+    void display() {
+        System.out.println(name);
+        System.out.println(college);
+    }
+
+    public static void main(String[] args) {
+        Student s1 = new Student();
+        s1.name = "Ravi";
+        s1.display();
+    }
+}
+```
+
+### Rules for Naming Variables
+
+- A variable name must begin with a letter, underscore, or dollar sign.
+- It cannot begin with a digit.
+- Spaces are not allowed.
+- Java keywords cannot be used as variable names.
+- Java variable names are case-sensitive.
+
+## 6. Data Types in Java
+
+A data type specifies the type of value that a variable can store.
+
+Java data types are divided into two main categories.
+
+### 1. Primitive Data Types
+
+Java provides eight primitive data types.
+
+| Data Type | Description | Example |
+|---|---|---|
+| byte | Small integer | byte a = 10; |
+| short | Short integer | short b = 100; |
+| int | Integer | int c = 500; |
+| long | Large integer | long d = 10000L; |
+| float | Single-precision decimal | float e = 10.5f; |
+| double | Double-precision decimal | double f = 20.55; |
+| char | Single character | char g = 'A'; |
+| boolean | True or false | boolean h = true; |
+
+### 2. Non-Primitive Data Types
+
+Non-primitive types refer to objects or reference types.
+
+Examples include:
+
+- String
+- Arrays
+- Classes
+- Interfaces
+- Enums
+
+Example:
+
+```java
+class DataTypes {
+    public static void main(String[] args) {
+        int age = 20;
+        double salary = 25000.50;
+        char grade = 'A';
+        boolean passed = true;
+        String name = "Ravi";
+
+        System.out.println(age);
+        System.out.println(salary);
+        System.out.println(grade);
+        System.out.println(passed);
+        System.out.println(name);
+    }
+}
+```
+
+### Type Casting
+
+Type casting converts a value from one data type to another.
+
+#### Widening Casting
+
+Widening converts a smaller compatible type into a larger type automatically.
+
+```java
+int number = 100;
+double value = number;
+
+System.out.println(value);
+```
+
+#### Narrowing Casting
+
+Narrowing converts a larger type into a smaller compatible type manually.
+
+```java
+double number = 10.75;
+int value = (int) number;
+
+System.out.println(value);
+```
+
+## 7. Operators in Java
+
+Operators are symbols used to perform operations on variables and values.
+
+### 1. Arithmetic Operators
+
+Arithmetic operators perform mathematical calculations.
+
+| Operator | Meaning |
+|---|---|
+| + | Addition |
+| - | Subtraction |
+| * | Multiplication |
+| / | Division |
+| % | Modulus |
+
+Example:
+
+```java
+class Arithmetic {
+    public static void main(String[] args) {
+        int a = 10;
+        int b = 5;
+
+        System.out.println(a + b);
+        System.out.println(a - b);
+        System.out.println(a * b);
+        System.out.println(a / b);
+        System.out.println(a % b);
+    }
+}
+```
+
+### 2. Relational Operators
+
+Relational operators compare two values and return a Boolean result.
+
+Operators include `==`, `!=`, `>`, `<`, `>=`, and `<=`.
+
+### 3. Logical Operators
+
+Logical operators combine Boolean expressions.
+
+- `&&` – Logical AND.
+- `||` – Logical OR.
+- `!` – Logical NOT.
+
+### 4. Assignment Operators
+
+Assignment operators assign or update values.
+
+Examples include `=`, `+=`, `-=`, `*=`, and `/=`.
+
+### 5. Unary Operators
+
+Unary operators work with a single operand.
+
+Examples include `++`, `--`, `+`, and `-`.
+
+### 6. Ternary Operator
+
+The ternary operator is a short form of an if-else expression.
+
+```java
+int age = 20;
+
+String result = (age >= 18) ? "Adult" : "Minor";
+
+System.out.println(result);
+```
+
+## 8. Conditional Statements in Java
+
+Conditional statements execute different blocks of code based on specified conditions.
+
+### 1. if Statement
+
+The `if` statement executes a block when the condition is true.
+
+```java
+int age = 20;
+
+if (age >= 18) {
+    System.out.println("Eligible");
+}
+```
+
+### 2. if-else Statement
+
+The `else` block executes when the condition is false.
+
+```java
+int number = 7;
+
+if (number % 2 == 0) {
+    System.out.println("Even");
+} else {
+    System.out.println("Odd");
+}
+```
+
+### 3. if-else-if Ladder
+
+It checks multiple conditions one after another.
+
+```java
+int marks = 85;
+
+if (marks >= 90) {
+    System.out.println("Grade A");
+} else if (marks >= 70) {
+    System.out.println("Grade B");
+} else if (marks >= 50) {
+    System.out.println("Grade C");
+} else {
+    System.out.println("Fail");
+}
+```
+
+### 4. Nested if Statement
+
+An if statement placed inside another if statement is called a nested if.
+
+```java
+int age = 22;
+boolean hasID = true;
+
+if (age >= 18) {
+    if (hasID) {
+        System.out.println("Verification successful");
+    }
+}
+```
+
+### 5. switch Statement
+
+The switch statement selects one block from several possible cases.
+
+```java
+int day = 2;
+
+switch (day) {
+    case 1:
+        System.out.println("Monday");
+        break;
+    case 2:
+        System.out.println("Tuesday");
+        break;
+    case 3:
+        System.out.println("Wednesday");
+        break;
+    default:
+        System.out.println("Invalid day");
+}
+```
+
+The `break` statement prevents execution from continuing into the next case in this traditional switch form.
+
+## 9. Loops in Java
+
+Loops are used to execute a block of code repeatedly while a specified condition is satisfied.
+
+Java supports several types of loops.
+
+### 1. for Loop
+
+A for loop is commonly used when the number of iterations is known.
+
+```java
+class ForLoop {
+    public static void main(String[] args) {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(i);
+        }
+    }
+}
+```
+
+### 2. while Loop
+
+A while loop repeats as long as its condition is true.
+
+```java
+int i = 1;
+
+while (i <= 5) {
+    System.out.println(i);
+    i++;
+}
+```
+
+### 3. do-while Loop
+
+A do-while loop executes its body at least once before checking the condition.
+
+```java
+int i = 1;
+
+do {
+    System.out.println(i);
+    i++;
+} while (i <= 5);
+```
+
+### 4. Enhanced for Loop
+
+The enhanced for loop is used to iterate through arrays and collections.
+
+```java
+int[] numbers = {10, 20, 30, 40};
+
+for (int number : numbers) {
+    System.out.println(number);
+}
+```
+
+### Loop Control Statements
+
+1. break – Terminates the loop.
+2. continue – Skips the current iteration.
+3. return – Exits the current method and optionally returns a value.
+
+Loops are useful for processing arrays, repeating calculations, generating patterns, and reading collections of data.
+
+## 10. Arrays in Java
+
+An array is a collection of elements of the same data type stored under a single variable name. Array elements are accessed using indexes starting from zero.
+
+### Declaring an Array
+
+```java
+int[] numbers = {10, 20, 30, 40, 50};
+```
+
+### Accessing Array Elements
+
+```java
+System.out.println(numbers[0]);
+System.out.println(numbers[2]);
+```
+
+### Modifying Array Elements
+
+```java
+numbers[1] = 100;
+System.out.println(numbers[1]);
+```
+
+### Traversing an Array
+
+```java
+class ArrayExample {
+    public static void main(String[] args) {
+        int[] numbers = {10, 20, 30, 40};
+
+        for (int i = 0; i < numbers.length; i++) {
+            System.out.println(numbers[i]);
+        }
+    }
+}
+```
+
+### Two-Dimensional Arrays
+
+A two-dimensional array stores data in rows and columns.
+
+```java
+int[][] matrix = {
+    {1, 2, 3},
+    {4, 5, 6}
+};
+
+System.out.println(matrix[0][1]);
+```
+
+### Advantages of Arrays
+
+- Store multiple values using one variable.
+- Provide indexed access to elements.
+- Make repeated data processing easier.
+- Work well with loops.
+
+### Limitations of Arrays
+
+- Their length is fixed after creation.
+- They store elements of one declared type.
+- Inserting or removing elements requires additional work.
+
+## 11. Strings in Java
+
+A String is a sequence of characters used to represent text. Java provides the `String` class for working with text.
+
+Strings are objects and are immutable. This means that once a String object is created, its contents cannot be changed. String operations that appear to modify a string create another String value.
+
+### Creating Strings
+
+```java
+String name = "Java";
+String language = new String("Programming");
+
+System.out.println(name);
+System.out.println(language);
+```
+
+### Common String Methods
+
+1. `length()` – Returns the number of characters.
+2. `charAt()` – Returns a character at a specified index.
+3. `toUpperCase()` – Converts text to uppercase.
+4. `toLowerCase()` – Converts text to lowercase.
+5. `substring()` – Extracts a portion of a string.
+6. `equals()` – Compares string contents.
+7. `contains()` – Checks whether text is present.
+8. `trim()` – Removes leading and trailing whitespace.
+
+Example:
+
+```java
+class StringExample {
+    public static void main(String[] args) {
+        String text = "Java Programming";
+
+        System.out.println(text.length());
+        System.out.println(text.toUpperCase());
+        System.out.println(text.toLowerCase());
+        System.out.println(text.charAt(0));
+        System.out.println(text.contains("Java"));
+    }
+}
+```
+
+### Comparing Strings
+
+The `==` operator compares object references, while `equals()` compares string contents.
+
+```java
+String a = new String("Java");
+String b = new String("Java");
+
+System.out.println(a == b);
+System.out.println(a.equals(b));
+```
+
+## 12. What is OOP?
+
+OOP stands for Object-Oriented Programming. It is a programming approach that organizes software using classes and objects.
+
+A class defines the structure and behavior of objects. An object is an instance of a class that contains state and behavior.
+
+### Advantages of OOP
+
+- Code reusability.
+- Better program organization.
+- Easier maintenance.
+- Improved modularity.
+- Suitable for large applications.
+
+### Four Pillars of OOP
+
+#### 1. Encapsulation
+
+Encapsulation means wrapping data and methods into a single unit, usually a class. It helps control access to an object's internal data.
+
+```java
+class Student {
+    private int marks;
+
+    public void setMarks(int marks) {
+        this.marks = marks;
+    }
+
+    public int getMarks() {
+        return marks;
+    }
+}
+```
+
+The `private` keyword restricts direct access to the field from outside the class. Public methods provide controlled access.
+
+#### 2. Inheritance
+
+Inheritance allows one class to acquire accessible properties and methods from another class.
+
+The `extends` keyword is used for class inheritance.
+
+```java
+class Animal {
+    void eat() {
+        System.out.println("Animal is eating");
+    }
+}
+
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Dog is barking");
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Dog d = new Dog();
+        d.eat();
+        d.bark();
+    }
+}
+```
+
+#### Types of Inheritance
+
+- Single Inheritance – One child class inherits from one parent class.
+- Multilevel Inheritance – A class inherits from a class that already inherits another class.
+- Hierarchical Inheritance – Multiple child classes inherit from one parent class.
+
+Java does not support multiple inheritance of classes, but similar behavior can be achieved through interfaces.
+
+#### 3. Polymorphism
+
+Polymorphism means many forms. It allows a common method name or interface to represent different behaviors.
+
+Java supports method overloading and method overriding.
+
+##### Method Overloading
+
+Method overloading occurs when multiple methods in the same class have the same name but different parameter lists.
+
+```java
+class Calculator {
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    int add(int a, int b, int c) {
+        return a + b + c;
+    }
+
+    public static void main(String[] args) {
+        Calculator c = new Calculator();
+
+        System.out.println(c.add(10, 20));
+        System.out.println(c.add(10, 20, 30));
+    }
+}
+```
+
+##### Method Overriding
+
+Method overriding occurs when a child class provides its own implementation of an inherited method with a compatible method signature.
+
+```java
+class Animal {
+    void sound() {
+        System.out.println("Animal makes a sound");
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        a.sound();
+    }
+}
+```
+
+#### 4. Abstraction
+
+Abstraction hides implementation details and exposes essential features to the user.
+
+Java supports abstraction through abstract classes and interfaces.
+
+##### Abstract Class
+
+An abstract class is declared using the `abstract` keyword. It can contain abstract methods and implemented methods.
+
+```java
+abstract class Shape {
+    abstract void draw();
+
+    void display() {
+        System.out.println("Shape example");
+    }
+}
+
+class Circle extends Shape {
+    void draw() {
+        System.out.println("Drawing Circle");
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Circle c = new Circle();
+        c.draw();
+        c.display();
+    }
+}
+```
+
+##### Interface
+
+An interface defines a contract that implementing classes agree to follow.
+
+```java
+interface Vehicle {
+    void start();
+}
+
+class Car implements Vehicle {
+    public void start() {
+        System.out.println("Car started");
+    }
+}
+```
+
+## 13. Classes and Objects in Java
+
+### What is a Class?
+
+A class is a blueprint or template used to create objects. It defines fields, constructors, and methods.
+
+### What is an Object?
+
+An object is an instance of a class. It has state represented by fields and behavior represented by methods.
+
+### Creating a Class and Object
+
+```java
+class Student {
+    String name;
+    int age;
+
+    void display() {
+        System.out.println(name);
+        System.out.println(age);
+    }
+
+    public static void main(String[] args) {
+        Student s1 = new Student();
+
+        s1.name = "Ravi";
+        s1.age = 21;
+
+        s1.display();
+    }
+}
+```
+
+### Constructors
+
+A constructor is a special member used to initialize objects. It has the same name as the class and does not have a return type.
+
+Types commonly discussed:
+
+1. Default Constructor – A no-argument constructor supplied by the compiler when no constructor is declared.
+2. No-Argument Constructor – A constructor explicitly written without parameters.
+3. Parameterized Constructor – A constructor that accepts parameters.
+
+Example:
+
+```java
+class Student {
+    String name;
+    int age;
+
+    Student(String n, int a) {
+        name = n;
+        age = a;
+    }
+
+    void display() {
+        System.out.println(name + " " + age);
+    }
+
+    public static void main(String[] args) {
+        Student s1 = new Student("Ravi", 21);
+        s1.display();
+    }
+}
+```
+
+### The this Keyword
+
+The `this` keyword refers to the current object. It is often used to distinguish instance variables from parameters with the same name.
+
+```java
+class Student {
+    String name;
+
+    Student(String name) {
+        this.name = name;
+    }
+}
+```
+
+## 14. Exception Handling in Java
+
+An exception is an event that interrupts the normal flow of program execution. Java provides exception handling to manage runtime problems.
+
+### Types of Exceptions
+
+#### 1. Checked Exceptions
+
+Checked exceptions are checked by the compiler. Programs must handle them or declare them using `throws`.
+
+Example: `IOException`.
+
+#### 2. Unchecked Exceptions
+
+Unchecked exceptions occur at runtime and are not required to be declared or caught by the compiler.
+
+Examples: `ArithmeticException`, `NullPointerException`, and `ArrayIndexOutOfBoundsException`.
+
+#### 3. Errors
+
+Errors represent serious problems that applications generally are not expected to handle.
+
+### Exception Handling Keywords
+
+1. try – Contains code that may produce an exception.
+2. catch – Handles an exception.
+3. finally – Executes cleanup code after try and catch processing.
+4. throw – Explicitly throws an exception.
+5. throws – Declares possible exceptions in a method signature.
+
+Example:
+
+```java
+class ExceptionExample {
+    public static void main(String[] args) {
+        try {
+            int result = 10 / 0;
+            System.out.println(result);
+        } catch (ArithmeticException e) {
+            System.out.println("Cannot divide by zero");
+        } finally {
+            System.out.println("Program completed");
+        }
+    }
+}
+```
+
+### Multiple Catch Blocks
+
+A try block can be followed by multiple catch blocks to handle different exception types.
+
+```java
+try {
+    int[] numbers = {10, 20};
+    System.out.println(numbers[5]);
+} catch (ArithmeticException e) {
+    System.out.println("Arithmetic error");
+} catch (ArrayIndexOutOfBoundsException e) {
+    System.out.println("Invalid array index");
+}
+```
+
+### Importance of Exception Handling
+
+- Prevents unexpected termination where errors can be handled.
+- Improves reliability.
+- Helps identify problems.
+- Separates error-handling logic from normal program logic.
+- Supports resource cleanup.
+
+## 15. Packages in Java
+
+A package is a group of related classes, interfaces, and subpackages. Packages help organize Java programs and avoid naming conflicts.
+
+### Types of Packages
+
+#### 1. Built-in Packages
+
+Java provides several predefined packages.
+
+Examples:
+
+- `java.lang` – Basic language classes.
+- `java.util` – Utility classes and collections.
+- `java.io` – Input and output operations.
+- `java.net` – Networking functionality.
+- `java.time` – Date and time API.
+
+#### 2. User-Defined Packages
+
+Programmers can create their own packages to organize related classes.
+
+Example:
+
+```java
+package mypackage;
+
+public class Message {
+    public void display() {
+        System.out.println("Welcome to Java Packages");
+    }
+}
+```
+
+A class from the package can be imported into another Java program.
+
+```java
+import mypackage.Message;
+
+class Main {
+    public static void main(String[] args) {
+        Message m = new Message();
+        m.display();
+    }
+}
+```
+
+### Advantages of Packages
+
+- Organize related classes.
+- Avoid naming conflicts.
+- Support access control.
+- Improve code reuse.
+- Make large applications easier to maintain.
+
+## 16. Access Modifiers in Java
+
+Access modifiers define the visibility of classes, methods, constructors, and fields.
+
+Java provides four commonly discussed access levels.
+
+1. public – Accessible from anywhere where the declaring type is accessible.
+2. private – Accessible only within the declaring class.
+3. protected – Accessible within the same package and by subclasses, subject to Java access rules.
+4. default – When no modifier is specified, access is limited to the same package.
+
+### Example
+
+```java
+class Student {
+    public String name = "Ravi";
+    private int marks = 90;
+
+    public int getMarks() {
+        return marks;
+    }
+}
+```
+
+Access modifiers are important for implementing encapsulation and controlling access to program data.
+
+## 17. Collections in Java
+
+The Java Collections Framework provides interfaces and classes for storing and processing groups of objects.
+
+### List
+
+A List is an ordered collection that allows duplicate elements.
+
+Examples: `ArrayList`, `LinkedList`.
+
+```java
+import java.util.ArrayList;
+
+class Main {
+    public static void main(String[] args) {
+        ArrayList<String> names = new ArrayList<>();
+
+        names.add("Ravi");
+        names.add("Priya");
+        names.add("Ravi");
+
+        System.out.println(names);
+    }
+}
+```
+
+### Set
+
+A Set stores unique elements and does not allow duplicates.
+
+Example:
+
+```java
+import java.util.HashSet;
+
+class Main {
+    public static void main(String[] args) {
+        HashSet<Integer> numbers = new HashSet<>();
+
+        numbers.add(10);
+        numbers.add(20);
+        numbers.add(10);
+
+        System.out.println(numbers);
+    }
+}
+```
+
+### Map
+
+A Map stores key-value pairs. Keys are unique, while values may be repeated.
+
+```java
+import java.util.HashMap;
+
+class Main {
+    public static void main(String[] args) {
+        HashMap<Integer, String> students = new HashMap<>();
+
+        students.put(1, "Ravi");
+        students.put(2, "Priya");
+
+        System.out.println(students.get(1));
+    }
+}
+```
+
+### Advantages of Collections
+
+- Dynamic storage of objects.
+- Built-in methods for adding and removing elements.
+- Convenient searching and sorting.
+- Different data structures for different requirements.
+
+## 18. Multithreading in Java
+
+Multithreading is a feature that allows multiple threads to execute within a program. A thread is a lightweight unit of execution.
+
+Java supports multithreading through the `Thread` class and the `Runnable` interface.
+
+### Creating a Thread Using Thread Class
+
+```java
+class MyThread extends Thread {
+    public void run() {
+        System.out.println("Thread is running");
+    }
+
+    public static void main(String[] args) {
+        MyThread t = new MyThread();
+        t.start();
+    }
+}
+```
+
+### Creating a Thread Using Runnable
+
+```java
+class MyTask implements Runnable {
+    public void run() {
+        System.out.println("Runnable thread is running");
+    }
+
+    public static void main(String[] args) {
+        Thread t = new Thread(new MyTask());
+        t.start();
+    }
+}
+```
+
+The `start()` method begins a new thread and causes its `run()` method to execute.
+
+### Advantages of Multithreading
+
+- Supports concurrent tasks.
+- Improves responsiveness.
+- Helps use processor resources effectively.
+- Useful for background operations.
+
+## 19. Conclusion
+
+Java is a powerful, object-oriented, and platform-independent programming language. Its features, including JVM-based execution, security, exception handling, and automatic memory management, make it suitable for developing different types of applications.
+
+Understanding variables, data types, operators, conditional statements, loops, arrays, and strings provides a strong foundation in Java programming.
+
+Object-oriented concepts such as encapsulation, inheritance, polymorphism, and abstraction help developers create reusable and maintainable software. Classes, objects, packages, collections, and multithreading support the development of larger applications.
+
+Java continues to be widely used in enterprise software, web development, Android development, and distributed systems.

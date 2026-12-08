@@ -1,93 +1,508 @@
 # Python Study Notes
 
-## 1. What is Python?
-Python is a high-level, interpreted, general-purpose programming language. It is known for its simple syntax and readability. Python is used in web development, automation, data science, artificial intelligence, and machine learning.
+## 1. Introduction to Python
+
+Python is a high-level, interpreted, general-purpose programming language. It was created by Guido van Rossum and first released in 1991. Python is designed to make programming easier through its simple syntax and readability.
+
+Python allows programmers to write fewer lines of code compared to many other programming languages. It supports different programming approaches, including procedural, object-oriented, and functional programming.
+
+### Applications of Python
+
+Python is widely used in different fields:
+
+1. Web Development – Python frameworks such as Django and Flask are used to develop websites and web applications.
+2. Data Science – Python libraries help analyze and visualize large amounts of data.
+3. Artificial Intelligence – Python is used to develop intelligent applications.
+4. Machine Learning – Libraries such as Scikit-learn help build predictive models.
+5. Automation – Python scripts can automate repetitive tasks.
+6. Game Development – Python libraries can be used to create simple games.
+7. Scientific Computing – Python supports mathematical calculations and research.
+
+### Advantages of Python
+
+- Easy to read and write.
+- Free and open-source.
+- Large standard library.
+- Supports multiple programming paradigms.
+- Works on different operating systems.
+- Has a large developer community.
 
 ## 2. Features of Python
-1. Easy to Learn – Python has simple and readable syntax.
-2. Interpreted – Python code is executed by an interpreter.
-3. High-Level – Programmers do not need to manage low-level memory operations directly.
-4. Object-Oriented – Python supports classes and objects.
-5. Portable – Python programs can run on different operating systems.
-6. Open Source – Python is freely available.
 
-## 3. Variables in Python
-A variable is a name used to store a value. Python does not require explicit variable type declarations.
+Python provides several features that make it popular among beginners and experienced developers.
+
+### 1. Easy to Learn
+
+Python uses simple English-like syntax. Beginners can understand programs without learning complicated syntax rules.
+
+### 2. Interpreted Language
+
+Python programs are executed through an interpreter. This makes testing and debugging easier.
+
+### 3. High-Level Language
+
+Programmers do not need to manage low-level memory operations directly. Python handles many internal operations automatically.
+
+### 4. Object-Oriented
+
+Python supports classes, objects, inheritance, polymorphism, and other object-oriented concepts.
+
+### 5. Portable
+
+Python programs can run on different operating systems such as Windows, Linux, and macOS with suitable Python installations.
+
+### 6. Open Source
+
+Python is freely available. Developers can use and modify it according to its open-source license.
+
+### 7. Dynamically Typed
+
+Python determines the type of a variable during program execution. The programmer does not need to declare the data type explicitly.
 
 Example:
+
+```python
+value = 100
+value = "Python"
+print(value)
+```
+
+### 8. Large Standard Library
+
+Python provides built-in modules for mathematics, file operations, dates, random numbers, and many other tasks.
+
+## 3. Variables in Python
+
+A variable is a name used to store a value in a program. Variables allow programmers to store and reuse information.
+
+Python does not require explicit variable type declarations. The data type is determined automatically from the assigned value.
+
+### Creating Variables
+
 ```python
 name = "Pallavi"
 age = 20
 marks = 85.5
+is_student = True
+
+print(name)
+print(age)
+print(marks)
+print(is_student)
 ```
 
+### Rules for Naming Variables
+
+1. A variable name must begin with a letter or underscore.
+2. It cannot begin with a number.
+3. It can contain letters, numbers, and underscores.
+4. Variable names are case-sensitive.
+5. Python keywords cannot be used as variable names.
+6. Spaces are not allowed in variable names.
+
+Valid examples:
+
+```python
+student_name = "Ravi"
+age1 = 18
+_total = 500
+```
+
+Invalid examples:
+
+```python
+1name = "Ravi"
+student name = "Ravi"
+```
+
+### Multiple Variable Assignment
+
+Python allows multiple variables to be assigned in one statement.
+
+```python
+a, b, c = 10, 20, 30
+print(a, b, c)
+```
+
+The same value can also be assigned to multiple variables.
+
+```python
+x = y = z = 100
+print(x, y, z)
+```
+
+### Importance of Variables
+
+Variables make programs flexible because values can be changed without rewriting the entire program. They are useful for storing user input, calculations, names, marks, and other information.
+
 ## 4. Data Types in Python
-Python provides several built-in data types:
 
-- int – Stores whole numbers.
-- float – Stores decimal numbers.
-- str – Stores text.
-- bool – Stores True or False.
-- list – Stores an ordered, changeable collection.
-- tuple – Stores an ordered, unchangeable collection.
-- set – Stores unique elements.
-- dict – Stores key-value pairs.
+A data type defines the kind of value stored in a variable. Python provides several built-in data types.
 
-## 5. Operators in Python
-Operators are symbols used to perform operations on values and variables.
+### Numeric Data Types
 
-Types:
-1. Arithmetic Operators – +, -, *, /, %, //, **
-2. Comparison Operators – ==, !=, >, <, >=, <=
-3. Logical Operators – and, or, not
-4. Assignment Operators – =, +=, -=, *=
-5. Membership Operators – in, not in
+1. int – Stores whole numbers.
+2. float – Stores decimal numbers.
+3. complex – Stores complex numbers.
 
 Example:
+
+```python
+a = 25
+b = 15.5
+c = 3 + 4j
+
+print(type(a))
+print(type(b))
+print(type(c))
+```
+
+### String Data Type
+
+The string type (`str`) stores a sequence of characters. Strings can be written using single quotes, double quotes, or triple quotes.
+
+```python
+name = "Python Programming"
+print(name)
+print(name.upper())
+print(name.lower())
+print(name[0])
+```
+
+### Boolean Data Type
+
+The Boolean type stores only two values: `True` and `False`.
+
+```python
+is_passed = True
+is_failed = False
+
+print(is_passed)
+```
+
+### Sequence Data Types
+
+- List – Ordered and changeable collection.
+- Tuple – Ordered and unchangeable collection.
+- Range – Represents a sequence of numbers.
+
+```python
+numbers = [10, 20, 30]
+values = (1, 2, 3)
+result = range(1, 5)
+
+print(numbers)
+print(values)
+print(list(result))
+```
+
+### Set Data Type
+
+A set stores unique elements and does not maintain a fixed positional order.
+
+```python
+items = {10, 20, 20, 30}
+print(items)
+```
+
+### Dictionary Data Type
+
+A dictionary stores information as key-value pairs.
+
+```python
+student = {"name": "Ravi", "age": 21}
+print(student["name"])
+```
+
+### Checking Data Types
+
+The `type()` function identifies the type of a value.
+
+```python
+x = 100
+y = "Hello"
+
+print(type(x))
+print(type(y))
+```
+
+Choosing the correct data type helps organize information and perform appropriate operations.
+
+## 5. Operators in Python
+
+Operators are special symbols or keywords used to perform operations on values and variables.
+
+### 1. Arithmetic Operators
+
+Arithmetic operators perform mathematical calculations.
+
+| Operator | Meaning | Example |
+|---|---|---|
+| + | Addition | 10 + 5 = 15 |
+| - | Subtraction | 10 - 5 = 5 |
+| * | Multiplication | 10 * 5 = 50 |
+| / | Division | 10 / 5 = 2.0 |
+| % | Modulus | 10 % 3 = 1 |
+| // | Floor division | 10 // 3 = 3 |
+| ** | Exponentiation | 2 ** 3 = 8 |
+
+### 2. Comparison Operators
+
+Comparison operators compare two values and return a Boolean result.
+
+Examples include `==`, `!=`, `>`, `<`, `>=`, and `<=`.
+
 ```python
 a = 10
 b = 5
-print(a + b)
+
+print(a == b)
 print(a > b)
+print(a != b)
 ```
 
-## 6. Conditional Statements
-Conditional statements execute different blocks of code based on conditions.
+### 3. Logical Operators
 
-Python supports:
-- if
-- elif
-- else
+Logical operators combine conditional expressions.
 
-Example:
+- `and` – Returns True when both conditions are True.
+- `or` – Returns True when at least one condition is True.
+- `not` – Reverses the Boolean result.
+
 ```python
-marks = 75
+age = 20
+
+print(age > 18 and age < 30)
+print(age < 18 or age == 20)
+print(not(age > 18))
+```
+
+### 4. Assignment Operators
+
+Assignment operators assign or update variable values.
+
+Examples include `=`, `+=`, `-=`, `*=`, and `/=`.
+
+```python
+x = 10
+x += 5
+print(x)
+
+x *= 2
+print(x)
+```
+
+### 5. Membership Operators
+
+Membership operators check whether a value exists in a sequence.
+
+- `in`
+- `not in`
+
+```python
+fruits = ["apple", "banana", "mango"]
+
+print("apple" in fruits)
+print("orange" not in fruits)
+```
+
+### 6. Identity Operators
+
+Identity operators check whether two variables refer to the same object.
+
+- `is`
+- `is not`
+
+```python
+a = [1, 2]
+b = a
+c = [1, 2]
+
+print(a is b)
+print(a is c)
+print(a == c)
+```
+
+Operators are essential for calculations, comparisons, decision-making, and data processing.
+
+## 6. Conditional Statements
+
+Conditional statements allow a program to make decisions based on specified conditions. They execute different blocks of code depending on whether a condition is True or False.
+
+Python provides `if`, `elif`, and `else` statements.
+
+### 1. if Statement
+
+The `if` statement executes a block when its condition is True.
+
+```python
+age = 20
+
+if age >= 18:
+    print("Eligible to vote")
+```
+
+### 2. if-else Statement
+
+The `else` block executes when the `if` condition is False.
+
+```python
+number = 7
+
+if number % 2 == 0:
+    print("Even number")
+else:
+    print("Odd number")
+```
+
+### 3. if-elif-else Statement
+
+The `elif` statement checks additional conditions when earlier conditions are False.
+
+```python
+marks = 85
 
 if marks >= 90:
-    print("A Grade")
-elif marks >= 60:
-    print("B Grade")
+    print("Grade A")
+elif marks >= 70:
+    print("Grade B")
+elif marks >= 50:
+    print("Grade C")
 else:
     print("Needs Improvement")
 ```
 
+### 4. Nested if Statement
+
+An `if` statement inside another `if` statement is called a nested if.
+
+```python
+age = 22
+has_id = True
+
+if age >= 18:
+    if has_id:
+        print("Verification successful")
+```
+
+### Importance of Conditional Statements
+
+Conditional statements are used in login systems, grade calculations, eligibility checking, menu selection, and other decision-making applications.
+
 ## 7. Loops in Python
-Loops are used to execute a block of code repeatedly.
 
-Types:
-1. for loop – Iterates over a sequence.
-2. while loop – Repeats while a condition is True.
+Loops are used to execute a block of code repeatedly. They reduce repeated code and make programs easier to manage.
 
-Example:
+Python supports `for` and `while` loops.
+
+### 1. for Loop
+
+A `for` loop iterates over a sequence such as a list, tuple, string, or range.
+
 ```python
 for i in range(1, 6):
     print(i)
 ```
 
-## 8. Functions in Python
-A function is a reusable block of code that performs a specific task. Functions are defined using the def keyword.
+Output:
 
-Example:
+```text
+1
+2
+3
+4
+5
+```
+
+### Iterating Through a List
+
+```python
+fruits = ["apple", "banana", "mango"]
+
+for fruit in fruits:
+    print(fruit)
+```
+
+### 2. while Loop
+
+A `while` loop executes as long as its condition remains True.
+
+```python
+count = 1
+
+while count <= 5:
+    print(count)
+    count += 1
+```
+
+### Loop Control Statements
+
+Python provides three important loop control statements.
+
+1. `break` – Terminates the loop immediately.
+2. `continue` – Skips the current iteration and moves to the next iteration.
+3. `pass` – Acts as a placeholder and performs no operation.
+
+Example of break:
+
+```python
+for i in range(1, 6):
+    if i == 4:
+        break
+    print(i)
+```
+
+Example of continue:
+
+```python
+for i in range(1, 6):
+    if i == 3:
+        continue
+    print(i)
+```
+
+### Nested Loops
+
+A loop placed inside another loop is called a nested loop.
+
+```python
+for i in range(1, 4):
+    for j in range(1, 4):
+        print(i, j)
+```
+
+Loops are useful for processing collections, generating patterns, performing repeated calculations, and reading data.
+
+## 8. Functions in Python
+
+A function is a reusable block of code that performs a specific task. Functions help divide large programs into smaller and manageable parts.
+
+Functions are defined using the `def` keyword.
+
+### Creating a Function
+
+```python
+def greet():
+    print("Welcome to Python")
+
+greet()
+```
+
+### Function with Parameters
+
+Parameters allow functions to receive input values.
+
+```python
+def greet(name):
+    print("Hello", name)
+
+greet("Ravi")
+```
+
+### Function with Return Value
+
+The `return` statement sends a result back to the calling code.
+
 ```python
 def add(a, b):
     return a + b
@@ -96,36 +511,196 @@ result = add(10, 20)
 print(result)
 ```
 
-## 9. Lists in Python
-A list is an ordered and mutable collection. It allows duplicate values and different data types.
+### Types of Function Arguments
+
+1. Positional Arguments – Values are assigned according to their position.
+2. Keyword Arguments – Values are passed using parameter names.
+3. Default Arguments – Parameters have predefined default values.
+4. Variable-Length Arguments – Functions accept a flexible number of arguments using `*args` or `**kwargs`.
 
 Example:
+
+```python
+def student(name, course="Python"):
+    print(name, course)
+
+student("Ravi")
+student("Pallavi", "Java")
+```
+
+### Lambda Functions
+
+A lambda function is a small anonymous function created using the `lambda` keyword.
+
+```python
+square = lambda x: x * x
+print(square(5))
+```
+
+### Advantages of Functions
+
+- Reduce code repetition.
+- Improve readability.
+- Make testing and debugging easier.
+- Support code reuse.
+- Help organize large applications.
+
+## 9. Lists in Python
+
+A list is an ordered and mutable collection of elements. It allows duplicate values and can store different data types.
+
+Lists are created using square brackets.
+
 ```python
 fruits = ["apple", "banana", "mango"]
-fruits.append("orange")
 print(fruits)
 ```
 
-Common list methods:
-- append() – Adds an element.
-- remove() – Removes a specified element.
-- pop() – Removes an element by position.
-- sort() – Sorts the list.
-- reverse() – Reverses the list.
+### Accessing List Elements
 
-## 10. Tuples in Python
-A tuple is an ordered and immutable collection. Once created, its elements cannot be changed.
+List elements are accessed using their index. Indexing starts from zero.
 
-Example:
 ```python
-numbers = (10, 20, 30)
+numbers = [10, 20, 30, 40]
+
 print(numbers[0])
+print(numbers[2])
+print(numbers[-1])
 ```
 
-## 11. Dictionaries in Python
-A dictionary stores data in key-value pairs. It is mutable and keys must be unique.
+### Modifying List Elements
 
-Example:
+Lists are mutable, so their elements can be changed.
+
+```python
+numbers = [10, 20, 30]
+numbers[1] = 50
+
+print(numbers)
+```
+
+### Adding Elements
+
+- `append()` – Adds an element at the end.
+- `insert()` – Adds an element at a specified position.
+- `extend()` – Adds elements from another iterable.
+
+```python
+fruits = ["apple", "banana"]
+
+fruits.append("mango")
+fruits.insert(1, "orange")
+fruits.extend(["grapes", "kiwi"])
+
+print(fruits)
+```
+
+### Removing Elements
+
+- `remove()` – Removes the first matching value.
+- `pop()` – Removes and returns an element.
+- `clear()` – Removes all elements.
+
+```python
+numbers = [10, 20, 30, 40]
+
+numbers.remove(20)
+numbers.pop()
+print(numbers)
+```
+
+### Other List Methods
+
+- `sort()` – Sorts elements.
+- `reverse()` – Reverses the order.
+- `count()` – Counts occurrences.
+- `index()` – Returns the position of a value.
+- `copy()` – Creates a shallow copy.
+
+### List Slicing
+
+Slicing extracts a portion of a list.
+
+```python
+numbers = [10, 20, 30, 40, 50]
+
+print(numbers[1:4])
+print(numbers[:3])
+print(numbers[2:])
+```
+
+Lists are useful for storing student marks, product details, names, and collections of records.
+
+## 10. Tuples in Python
+
+A tuple is an ordered and immutable collection of elements. Once a tuple is created, its elements cannot be changed directly.
+
+Tuples are created using parentheses.
+
+```python
+numbers = (10, 20, 30, 40)
+print(numbers)
+```
+
+### Accessing Tuple Elements
+
+Tuple elements can be accessed using indexing and slicing.
+
+```python
+values = (10, 20, 30, 40)
+
+print(values[0])
+print(values[-1])
+print(values[1:3])
+```
+
+### Tuple Methods
+
+Python provides two commonly used tuple methods:
+
+1. `count()` – Returns how many times a value occurs.
+2. `index()` – Returns the index of a specified value.
+
+```python
+numbers = (10, 20, 10, 30)
+
+print(numbers.count(10))
+print(numbers.index(20))
+```
+
+### Tuple Packing and Unpacking
+
+Packing means combining multiple values into a tuple.
+
+Unpacking means assigning tuple elements to separate variables.
+
+```python
+student = ("Ravi", 21, "Python")
+
+name, age, course = student
+
+print(name)
+print(age)
+print(course)
+```
+
+### Difference Between Lists and Tuples
+
+| List | Tuple |
+|---|---|
+| Uses square brackets | Uses parentheses |
+| Mutable | Immutable |
+| Supports item modification | Does not support item modification |
+| Provides many modification methods | Provides fewer methods |
+
+Tuples are useful for storing fixed information such as coordinates, dates, and constant records.
+
+## 11. Dictionaries in Python
+
+A dictionary is a built-in data type that stores information in key-value pairs. It is mutable, and each key must be unique.
+
+Dictionaries are created using curly braces.
+
 ```python
 student = {
     "name": "Ravi",
@@ -133,79 +708,422 @@ student = {
     "course": "Python"
 }
 
-print(student["name"])
+print(student)
 ```
 
-## 12. Object-Oriented Programming
-Object-Oriented Programming (OOP) organizes programs using classes and objects.
+### Accessing Dictionary Values
 
-Important concepts:
-1. Class – A blueprint for creating objects.
-2. Object – An instance of a class.
-3. Inheritance – Allows a class to reuse another class's features.
-4. Polymorphism – Allows different objects to respond to the same method in different ways.
-5. Encapsulation – Combines data and methods in a class.
-6. Abstraction – Hides implementation details and exposes essential functionality.
+Values can be accessed using their keys or the `get()` method.
+
+```python
+print(student["name"])
+print(student.get("age"))
+```
+
+### Adding and Updating Values
+
+```python
+student["marks"] = 90
+student["age"] = 22
+
+print(student)
+```
+
+### Removing Dictionary Elements
+
+- `pop()` – Removes an item using its key.
+- `popitem()` – Removes the last inserted item.
+- `clear()` – Removes all items.
+- `del` – Deletes a specified key or dictionary.
+
+```python
+student.pop("age")
+print(student)
+```
+
+### Important Dictionary Methods
+
+- `keys()` – Returns all keys.
+- `values()` – Returns all values.
+- `items()` – Returns key-value pairs.
+- `update()` – Updates the dictionary.
+- `get()` – Retrieves a value safely.
+
+### Iterating Through a Dictionary
+
+```python
+student = {
+    "name": "Ravi",
+    "age": 21,
+    "course": "Python"
+}
+
+for key, value in student.items():
+    print(key, value)
+```
+
+### Nested Dictionaries
+
+A dictionary can contain another dictionary.
+
+```python
+students = {
+    "student1": {"name": "Ravi", "marks": 85},
+    "student2": {"name": "Priya", "marks": 90}
+}
+
+print(students["student1"]["name"])
+```
+
+Dictionaries are useful for storing structured records, user profiles, product information, and configuration settings.
+
+## 12. Object-Oriented Programming (OOP)
+
+Object-Oriented Programming is a programming approach that organizes code using classes and objects. It helps create reusable, modular, and maintainable programs.
+
+### 1. Class
+
+A class is a blueprint used to create objects. It defines attributes and methods.
+
+### 2. Object
+
+An object is an instance of a class. It contains data and can use the methods defined in the class.
 
 Example:
+
 ```python
 class Student:
-    def __init__(self, name):
+    def __init__(self, name, age):
         self.name = name
+        self.age = age
 
     def display(self):
-        print(self.name)
+        print(self.name, self.age)
 
-s1 = Student("Ravi")
+s1 = Student("Ravi", 21)
 s1.display()
 ```
 
-## 13. Exception Handling
-Exception handling manages runtime errors so that a program can continue or end gracefully.
+### Constructor
 
-Keywords:
-- try – Contains code that may cause an exception.
-- except – Handles an exception.
-- else – Runs if no exception occurs.
-- finally – Runs whether an exception occurs or not.
+The `__init__()` method is a special method that initializes an object's attributes when an object is created.
+
+The `self` parameter refers to the current object.
+
+### Four Main Principles of OOP
+
+#### 1. Inheritance
+
+Inheritance allows one class to reuse the attributes and methods of another class.
+
+The existing class is called the parent class, and the new class is called the child class.
+
+```python
+class Animal:
+    def eat(self):
+        print("Animal is eating")
+
+class Dog(Animal):
+    def bark(self):
+        print("Dog is barking")
+
+d = Dog()
+d.eat()
+d.bark()
+```
+
+#### 2. Polymorphism
+
+Polymorphism means one interface can represent different behaviors. Different classes can provide their own implementations of a method with the same name.
+
+```python
+class Dog:
+    def sound(self):
+        print("Bark")
+
+class Cat:
+    def sound(self):
+        print("Meow")
+
+for animal in [Dog(), Cat()]:
+    animal.sound()
+```
+
+#### 3. Encapsulation
+
+Encapsulation combines data and methods within a class. It also helps control how internal data is accessed.
+
+```python
+class BankAccount:
+    def __init__(self):
+        self.__balance = 1000
+
+    def get_balance(self):
+        return self.__balance
+
+account = BankAccount()
+print(account.get_balance())
+```
+
+The double underscore triggers name mangling for the attribute. It is not a complete security mechanism.
+
+#### 4. Abstraction
+
+Abstraction hides unnecessary implementation details and exposes essential functionality.
+
+Python supports abstraction through abstract classes and methods in the `abc` module.
+
+```python
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side * self.side
+
+s = Square(5)
+print(s.area())
+```
+
+### Advantages of OOP
+
+- Encourages code reuse.
+- Improves program organization.
+- Makes maintenance easier.
+- Helps represent real-world entities.
+- Supports modular application development.
+
+## 13. Exception Handling in Python
+
+An exception is an error that occurs during program execution. Exception handling allows programs to respond to errors instead of stopping unexpectedly.
+
+Python provides `try`, `except`, `else`, and `finally` keywords.
+
+### 1. try Block
+
+The `try` block contains code that may produce an exception.
+
+### 2. except Block
+
+The `except` block handles an exception when one occurs.
+
+### 3. else Block
+
+The `else` block executes when no exception occurs in the `try` block.
+
+### 4. finally Block
+
+The `finally` block executes whether an exception occurs or not. It is commonly used for cleanup operations.
 
 Example:
+
 ```python
 try:
-    result = 10 / 0
+    a = 10
+    b = 0
+    result = a / b
+
 except ZeroDivisionError:
     print("Cannot divide by zero")
+
+else:
+    print("Result:", result)
+
 finally:
     print("Program completed")
 ```
 
-## 14. File Handling
-File handling allows Python programs to create, read, write, and append files.
+### Common Python Exceptions
 
-Common modes:
-- r – Read.
-- w – Write.
-- a – Append.
-- x – Create a new file.
+1. ZeroDivisionError – Occurs when dividing by zero.
+2. ValueError – Occurs when a value has an inappropriate format.
+3. TypeError – Occurs when an operation is applied to an unsuitable type.
+4. IndexError – Occurs when a sequence index is outside its valid range.
+5. KeyError – Occurs when a dictionary key does not exist.
+6. FileNotFoundError – Occurs when a requested file cannot be found.
 
-Example:
+### Raising Exceptions
+
+The `raise` keyword is used to generate an exception intentionally.
+
 ```python
-with open("sample.txt", "w") as file:
-    file.write("Hello Python")
+age = -5
 
-with open("sample.txt", "r") as file:
-    print(file.read())
+if age < 0:
+    raise ValueError("Age cannot be negative")
 ```
 
-## 15. Modules in Python
-A module is a Python file containing reusable functions, classes, and variables. Modules can be imported using the import keyword.
+### Importance of Exception Handling
 
-Example:
+- Prevents unexpected program termination.
+- Makes debugging easier.
+- Improves program reliability.
+- Provides meaningful error messages.
+- Helps manage file and input-related errors.
+
+## 14. File Handling in Python
+
+File handling allows Python programs to create, read, write, and append information in files.
+
+Python provides the built-in `open()` function to work with files.
+
+### Opening a File
+
+The general syntax is:
+
+```python
+file = open("filename.txt", "mode")
+```
+
+### File Opening Modes
+
+1. `r` – Opens a file for reading. The file must exist.
+2. `w` – Opens a file for writing. Existing content is replaced.
+3. `a` – Opens a file for appending new content.
+4. `x` – Creates a new file and raises an error if it already exists.
+5. `b` – Opens a file in binary mode.
+6. `t` – Opens a file in text mode.
+
+### Writing to a File
+
+```python
+with open("sample.txt", "w") as file:
+    file.write("Welcome to Python")
+```
+
+### Reading a File
+
+```python
+with open("sample.txt", "r") as file:
+    content = file.read()
+    print(content)
+```
+
+### Reading Lines
+
+Python provides `readline()` and `readlines()` methods.
+
+```python
+with open("sample.txt", "r") as file:
+    for line in file:
+        print(line.strip())
+```
+
+### Appending to a File
+
+Appending adds new content without removing existing information.
+
+```python
+with open("sample.txt", "a") as file:
+    file.write("\nPython is easy to learn")
+```
+
+### Using the with Statement
+
+The `with` statement automatically closes a file after the operation is completed, even if an exception occurs.
+
+### File Handling Applications
+
+- Storing user information.
+- Reading configuration files.
+- Maintaining application logs.
+- Processing text documents.
+- Saving program results.
+
+## 15. Modules in Python
+
+A module is a Python file containing reusable functions, classes, and variables. Modules help organize code into separate files and allow functionality to be reused across programs.
+
+Modules are imported using the `import` keyword.
+
+### Importing a Module
+
 ```python
 import math
 
 print(math.sqrt(25))
+print(math.pi)
 ```
 
+### Importing Specific Functions
+
+The `from` keyword allows importing specific functions or variables.
+
+```python
+from math import factorial
+
+print(factorial(5))
+```
+
+### Using an Alias
+
+The `as` keyword provides an alternative name for a module.
+
+```python
+import math as m
+
+print(m.sqrt(36))
+```
+
+### Common Built-in Modules
+
+1. math – Provides mathematical functions.
+2. random – Generates random values.
+3. datetime – Works with dates and times.
+4. os – Provides operating-system-related functionality.
+5. statistics – Provides statistical calculations.
+6. json – Helps read and write JSON data.
+
+### Example of the Random Module
+
+```python
+import random
+
+number = random.randint(1, 10)
+print(number)
+```
+
+### User-Defined Modules
+
+Programmers can create their own modules by writing Python code in a separate `.py` file.
+
+For example, create a file named `calculator.py`:
+
+```python
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+```
+
+Another Python file can import and use these functions:
+
+```python
+import calculator
+
+print(calculator.add(10, 5))
+```
+
+### Advantages of Modules
+
+- Promote code reuse.
+- Organize large programs.
+- Make maintenance easier.
+- Reduce duplicate code.
+- Improve program readability.
+
 ## Conclusion
-Python is a versatile programming language with simple syntax and powerful features. Its support for functions, collections, OOP, exception handling, and modules makes it useful for many types of applications.
+
+Python is a powerful and versatile programming language known for its simplicity, readability, and extensive libraries. Its support for variables, data types, operators, conditional statements, loops, functions, and collections provides a strong foundation for programming.
+
+Object-oriented programming helps developers build reusable applications, while exception handling improves program reliability. File handling and modules make it easier to store information and organize projects.
+
+Because of these features, Python is widely used in web development, automation, data science, artificial intelligence, and machine learning. Learning these concepts provides a strong foundation for developing real-world Python applications.
