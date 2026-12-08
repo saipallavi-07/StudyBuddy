@@ -708,21 +708,57 @@ def run_explain_command(topic, subject, conversation):
 
 
 
+
 def run_topic_quiz_command(topic, subject, conversation):
-    """Run a five-question interactive topic quiz and retain its result."""
+    """Run a five-question interactive topic quiz."""
 
     print("\n========== TOPIC QUIZ ==========")
     print(f"Topic: {topic}")
     print("Generating 5 questions...\n")
 
-    prompt = quiz_me(topic, num_questions=5)
+    prompt = f"""
+Create exactly 5 multiple-choice questions about:
+{topic}
+
+IMPORTANT TOPIC RULES:
+- Follow the exact subject and topic requested.
+- If the topic is Java inheritance, ask ONLY about
+  Java programming inheritance.
+- Cover superclass, subclass, extends keyword,
+  method inheritance and code reusability.
+- Never generate Biology, genetics or heredity
+  questions for Java inheritance.
+- Do not interpret programming topics as Biology topics.
+
+Return ONLY valid JSON in this format:
+
+{{
+    "questions": [
+        {{
+            "question": "Question text",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "answer": 0,
+            "explanation": "Short explanation"
+        }}
+    ]
+}}
+
+Rules:
+- Exactly 5 questions.
+- Exactly 4 options per question.
+- Answer must be an integer from 0 to 3.
+- Questions must be relevant to the requested topic.
+- Return valid JSON only.
+"""
 
     response, provider = ask_llm(
         prompt,
         history=conversation.get_messages(),
         system_instruction=(
             build_system_prompt(subject)
-            + "\nYou are an educational quiz generator. "
+            + "\nYou are a subject-aware educational quiz generator. "
+            "Follow the requested topic precisely. "
+            "Never switch to an unrelated subject. "
             "Return valid JSON only."
         )
     )
@@ -774,13 +810,30 @@ def run_topic_quiz_command(topic, subject, conversation):
             "explanation": explanation.strip()
         })
 
-    # Exactly five valid questions are required.
     if len(valid_questions) != 5:
         print(
             f"Expected 5 valid questions, but received "
             f"{len(valid_questions)}. Please try again."
         )
         return
+
+    # Additional topic check for Java inheritance.
+    if "java" in topic.lower() and "inheritance" in topic.lower():
+        java_terms = (
+            "class", "extends", "superclass",
+            "subclass", "method", "object",
+            "constructor", "inherit"
+        )
+
+        combined_text = " ".join(
+            item["question"] + " " + " ".join(item["options"])
+            for item in valid_questions
+        ).lower()
+
+        if not any(term in combined_text for term in java_terms):
+            print("Generated questions may not match Java inheritance.")
+            print("Please try generating the quiz again.")
+            return
 
     print(f"Quiz generated using {provider}.")
     print("Answer each question to continue.")
@@ -791,7 +844,6 @@ def run_topic_quiz_command(topic, subject, conversation):
     attempted = 0
     quiz_history = [f"Topic: {topic}"]
 
-    # Ask one question at a time.
     for index, item in enumerate(valid_questions, start=1):
 
         print(f"\nQuestion {index}/5")
@@ -805,10 +857,7 @@ def run_topic_quiz_command(topic, subject, conversation):
                 "\nYour answer (1-4 or q to quit): "
             ).strip().lower()
 
-            if choice == "q":
-                break
-
-            if choice in ("1", "2", "3", "4"):
+            if choice == "q" or choice in ("1", "2", "3", "4"):
                 break
 
             print("Please enter 1, 2, 3, 4 or q.")
@@ -845,10 +894,9 @@ def run_topic_quiz_command(topic, subject, conversation):
 
         print("-" * 45)
 
-    # Final result.
     print("\n========== QUIZ RESULT ==========")
     print(f"Topic: {topic}")
-    print(f"Total questions: 5")
+    print("Total questions: 5")
     print(f"Attempted: {attempted}")
     print(f"Correct: {score}")
     print(f"Incorrect: {attempted - score}")
@@ -869,7 +917,6 @@ def run_topic_quiz_command(topic, subject, conversation):
         if attempted else "No questions attempted."
     )
 
-    # Store the quiz result in conversation memory.
     conversation.add_message(
         "user",
         f"Take a five-question quiz about {topic}."
@@ -878,7 +925,6 @@ def run_topic_quiz_command(topic, subject, conversation):
         "assistant",
         "\n\n".join(quiz_history)
     )
-
 
 # ==========================================
 # SAVE AND LOAD CONVERSATION
@@ -1000,6 +1046,40 @@ def load_conversation(conversation):
 
 
 # ==========================================
+# ==========================================
+# WEEK 3 NOTES RAG COMMAND
+# ==========================================
+
+def run_notes_command(question, conversation):
+    """Answer a question using the student's TXT notes and RAG."""
+
+    if not question or not question.strip():
+        print("Please provide a question. Example: /notes What is JVM in Java?")
+        return
+
+    try:
+        # Import only when /notes is used so existing chat startup is preserved.
+        from rag import answer_question
+
+        print("\nSearching your study notes...")
+        answer, sources = answer_question(question.strip())
+
+        print("\nStudyBuddy (Notes RAG):")
+        print(answer)
+
+        if sources:
+            print("\nSources:")
+            for source in sources:
+                print(f"- {source}")
+
+        conversation.add_message("user", f"/notes {question.strip()}")
+        conversation.add_message("assistant", answer)
+
+    except Exception as error:
+        print("\nStudyBuddy: Could not answer from your notes.")
+        print(f"Reason: {error}")
+
+
 # COMMAND HELP
 # ==========================================
 
@@ -1017,6 +1097,7 @@ Available commands:
 /quiz           - Start the interactive quiz mode
 /summarize  - Summarize study notes
 /flashcards - Create revision flashcards
+/notes <question> - Answer using your TXT study notes
 /save       - Save conversation history
 /load       - Load saved conversation history
 /clear      - Clear conversation history
@@ -1060,7 +1141,7 @@ def main():
 
     print("\nLearn. Practice. Revise.")
     print("Commands: /help | /subject | /explain <topic> | /quiz <topic>")
-    print("          /quiz | /summarize | /flashcards")
+    print("          /quiz | /summarize | /flashcards | /notes <question>")
     print("          /save | /load | /clear | /exit | quit")
 
     system_instruction = build_system_prompt(subject)
@@ -1155,6 +1236,12 @@ def main():
                     print("Please provide a topic. Example: /explain photosynthesis")
                 else:
                     run_explain_command(topic, subject, conversation)
+                continue
+
+            elif command == "/notes" or command.startswith("/notes "):
+                parts = user_input.split(maxsplit=1)
+                question = parts[1].strip() if len(parts) > 1 else ""
+                run_notes_command(question, conversation)
                 continue
 
             elif command == "/summarize":

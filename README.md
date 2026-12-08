@@ -6,7 +6,7 @@ StudyBuddy is a Python-based AI-powered study assistant designed to help student
 
 It integrates **Google Gemini as the primary Large Language Model (LLM)** and **Groq as a backup provider**. If Gemini is temporarily unavailable or cannot complete a request, StudyBuddy attempts to generate the response using Groq.
 
-The application combines AI-powered explanations, interactive quizzes, note summarization, flashcards, and conversation memory in one learning assistant.
+The application combines AI-powered explanations, interactive quizzes, note summarization, flashcards, conversation memory, and Retrieval-Augmented Generation (RAG) in one learning assistant.
 
 ## Features
 
@@ -19,6 +19,11 @@ The application combines AI-powered explanations, interactive quizzes, note summ
 - **Summarizer:** Convert study notes into concise summaries, detailed summaries, bullet points, or definitions.
 - **Flashcards:** Generate question-and-answer cards for revision.
 - **Save and Load:** Save conversation history locally and restore it in a later session.
+- **Notes-Based Question Answering (RAG):** Ask questions using personal `.txt` study notes and receive answers based on relevant retrieved content.
+- **Semantic Search:** Use Gemini embeddings and cosine similarity to identify relevant note chunks.
+- **Embedding Cache:** Store and reuse generated embeddings to avoid unnecessary API calls.
+- **Source Tracking:** Display the note files used to generate an answer.
+- **Relevance Filtering:** Reject questions that are not sufficiently covered by the available notes.
 - **Automatic Provider Fallback:** Switch to Groq when Gemini cannot complete a request and fallback is available.
 - **Input Validation and Error Handling:** Handle invalid inputs and provider-related errors.
 
@@ -27,11 +32,13 @@ The application combines AI-powered explanations, interactive quizzes, note summ
 | Technology | Purpose |
 |---|---|
 | Python | Core application development |
-| Google Gemini API | Primary AI provider |
+| Google Gemini API | Primary AI provider and embeddings |
 | Groq API | Backup AI provider |
 | google-genai | Gemini API integration |
 | groq | Groq API integration |
 | python-dotenv | Environment variable management |
+| JSON | Local embedding cache and conversation storage |
+| Cosine Similarity | Ranking relevant note chunks |
 
 ## Project Structure
 
@@ -41,14 +48,21 @@ StudyBuddy/
 ├── main.py
 ├── prompts.py
 ├── conversation.py
+├── rag.py
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
 │
-└── conversation_history.json  (created locally when saving)
+├── notes/
+│   ├── java_notes.txt
+│   ├── python_notes.txt
+│   └── dbms_notes.txt
+│
+├── conversation_history.json  (created locally when saving)
+└── embeddings_cache.json     (created locally for embedding cache)
 ```
 
-**Note:** The `.env` file stores API credentials and is created locally. It must never be committed to GitHub. The virtual environment, Python cache files, and local conversation history are also excluded using `.gitignore`.
+**Note:** The `.env` file stores API credentials and is created locally. It must never be committed to GitHub. The virtual environment, Python cache files, local conversation history, and embedding cache are also excluded using `.gitignore`.
 
 ## Requirements
 
@@ -56,6 +70,8 @@ StudyBuddy/
 - Internet connection
 - At least one valid API key (Gemini or Groq)
 - Both API keys for automatic provider fallback
+
+The notes-based RAG feature requires a valid Gemini API key for embeddings and answer generation.
 
 ## API Key Configuration
 
@@ -117,7 +133,7 @@ GROQ_API_KEY=your_groq_api_key
 
 Replace the placeholder values with your actual API keys.
 
-You can configure either provider independently. Configuring both enables automatic fallback between Gemini and Groq.
+You can configure either provider independently for the general assistant. Configuring both enables automatic fallback between Gemini and Groq. The RAG feature requires Gemini.
 
 **Security:** Never upload your `.env` file or expose API keys in source code. If a key is accidentally exposed, revoke it and generate a replacement.
 
@@ -138,6 +154,7 @@ python main.py
 | `/quiz <topic>` | Generate a quiz for a specific topic |
 | `/summarize` | Summarize study notes |
 | `/flashcards` | Generate flashcards for revision |
+| `/notes <question>` | Answer a question using personal study notes |
 | `/save` | Save the current conversation |
 | `/load` | Restore a previously saved conversation |
 | `/clear` | Clear current conversation history |
@@ -192,12 +209,68 @@ StudyBuddy maintains conversation context using a dedicated `Conversation` class
 - `/clear` resets the current conversation.
 - `/save` and `/load` provide local conversation persistence.
 
+## Notes-Based Question Answering (RAG)
+
+StudyBuddy includes a simple Retrieval-Augmented Generation (RAG) pipeline that answers questions using personal study notes.
+
+### How It Works
+
+1. **Load Notes:** Read `.txt` files stored inside the `notes/` directory.
+2. **Text Chunking:** Divide notes into smaller chunks of approximately 500 words with an overlap of 50 words.
+3. **Generate Embeddings:** Convert note chunks into numerical vectors using the Gemini embedding model.
+4. **Cache Embeddings:** Store embeddings in a local JSON cache and reuse them when the source notes remain unchanged.
+5. **Similarity Search:** Generate an embedding for the student's question and calculate cosine similarity against stored note embeddings.
+6. **Retrieve Relevant Chunks:** Rank matching chunks and select the most relevant content.
+7. **Generate Answer:** Pass retrieved note content and the question to Gemini to generate a grounded response.
+8. **Display Sources:** Show the note filenames used to answer the question.
+
+### Notes Folder
+
+Add your study materials as `.txt` files inside the `notes/` directory.
+
+Example:
+
+```text
+notes/
+├── java_notes.txt
+├── python_notes.txt
+└── dbms_notes.txt
+```
+
+### Example RAG Interaction
+
+```text
+You: /notes What is JVM in Java?
+
+Searching your study notes...
+
+Generating question embedding...
+
+StudyBuddy (Notes RAG):
+JVM stands for Java Virtual Machine. It executes Java bytecode
+and makes Java platform-independent.
+
+Sources:
+- java_notes.txt
+```
+
+For questions that are not sufficiently covered by the notes:
+
+```text
+You: /notes Who won the FIFA World Cup in 2022?
+
+StudyBuddy (Notes RAG):
+This topic is not covered in my notes.
+```
+
+The RAG pipeline uses a similarity threshold to avoid answering questions that do not sufficiently match the available notes.
+
 ## LLM Provider Fallback Mechanism
 
 StudyBuddy follows a primary-and-backup provider architecture.
 
 1. **Primary – Gemini:** The application first attempts to process the request using Google Gemini.
-2. **Backup – Groq:** If Gemini cannot complete the request, the application attempts to use Groq when its API key is configured.
+2. **Backup – Groq:** If Gemini cannot complete a request, the application attempts to use Groq when its API key is configured.
 3. **Error Handling:** If neither provider is available, the application displays an appropriate error message.
 
 Provider availability, rate limits, and response limits depend on the respective API services.

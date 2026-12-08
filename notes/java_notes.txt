@@ -1,0 +1,35 @@
+# Java Study Notes
+
+## What is Java?
+Java is a high-level, object-oriented programming language. It is platform-independent because Java code runs on the Java Virtual Machine (JVM).
+
+## Features of Java
+1. Simple – Java syntax is easy to understand.
+2. Object-Oriented – Java uses classes and objects.
+3. Platform Independent – Java bytecode can run on different operating systems using JVM.
+4. Secure – Java provides security features.
+5. Robust – Java supports exception handling and memory management.
+
+## What is JVM?
+JVM stands for Java Virtual Machine. It executes Java bytecode and makes Java platform-independent.
+
+## What is OOP?
+OOP stands for Object-Oriented Programming. It organizes programs using classes and objects.
+
+## Four Pillars of OOP
+1. Encapsulation – Wrapping data and methods into a single unit.
+2. Inheritance – One class acquiring properties and methods of another class.
+3. Polymorphism – One method or interface having different behaviours.
+4. Abstraction – Hiding implementation details and showing essential features.
+
+## What is a Class?
+A class is a blueprint used to create objects.
+
+## What is an Object?
+An object is an instance of a class. It has state and behaviour.
+
+## What is Inheritance?
+Inheritance allows one class to reuse the properties and methods of another class. In Java, the extends keyword is used for class inheritance.
+
+## What is Polymorphism?
+Polymorphism means many forms. Method overloading and method overriding are examples of polymorphism in Java.

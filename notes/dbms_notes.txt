@@ -1,0 +1,73 @@
+# DBMS Study Notes
+
+## 1. What is DBMS?
+DBMS stands for Database Management System. It is software used to create, store, organize, retrieve, and manage data in a database.
+
+Examples include MySQL, Oracle, PostgreSQL, and SQLite.
+
+## 2. Advantages of DBMS
+1. Reduces data redundancy.
+2. Improves data security.
+3. Provides data consistency.
+4. Supports data sharing.
+5. Provides backup and recovery.
+6. Makes data management easier.
+
+## 3. What is a Database?
+A database is an organized collection of related data that can be easily accessed, managed, and updated.
+
+## 4. What is a Table?
+A table stores data in rows and columns. Each table represents a particular entity, such as students or employees.
+
+## 5. Primary Key
+A primary key uniquely identifies each record in a table. It cannot contain duplicate or NULL values.
+
+Example:
+Student_ID can be the primary key in a Student table.
+
+## 6. Foreign Key
+A foreign key is a field that refers to a primary key in another table. It establishes a relationship between tables.
+
+## 7. Types of DBMS
+1. Hierarchical DBMS – Organizes data in a tree structure.
+2. Network DBMS – Organizes data using linked records.
+3. Relational DBMS – Stores data in tables.
+4. Object-Oriented DBMS – Stores data as objects.
+
+## 8. What is SQL?
+SQL stands for Structured Query Language. It is used to communicate with relational databases.
+
+Common SQL commands:
+- CREATE – Creates database objects.
+- INSERT – Adds records.
+- SELECT – Retrieves records.
+- UPDATE – Modifies records.
+- DELETE – Removes records.
+- DROP – Removes database objects.
+
+## 9. Normalization
+Normalization is the process of organizing database tables to reduce data redundancy and improve data integrity.
+
+Important normal forms:
+- 1NF – Each column contains atomic values.
+- 2NF – It is in 1NF and has no partial dependency on a candidate key.
+- 3NF – It is in 2NF and has no transitive dependency of non-key attributes on candidate keys.
+
+## 10. ACID Properties
+ACID properties ensure reliable database transactions.
+
+1. Atomicity – A transaction is completed entirely or not at all.
+2. Consistency – A transaction maintains database rules.
+3. Isolation – Concurrent transactions do not interfere with each other.
+4. Durability – Committed changes remain saved.
+
+## 11. Database Relationships
+1. One-to-One – One record is related to one record.
+2. One-to-Many – One record is related to multiple records.
+3. Many-to-Many – Multiple records are related to multiple records.
+
+## 12. What is a Transaction?
+A transaction is a logical unit of database work. It may contain multiple SQL operations and should follow ACID properties.
+
+## Conclusion
+DBMS helps organize and manage data efficiently. Keys, SQL, normalization, relationships, and ACID properties are important concepts in database management.

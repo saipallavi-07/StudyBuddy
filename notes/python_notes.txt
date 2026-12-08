@@ -1,0 +1,211 @@
+# Python Study Notes
+
+## 1. What is Python?
+Python is a high-level, interpreted, general-purpose programming language. It is known for its simple syntax and readability. Python is used in web development, automation, data science, artificial intelligence, and machine learning.
+
+## 2. Features of Python
+1. Easy to Learn – Python has simple and readable syntax.
+2. Interpreted – Python code is executed by an interpreter.
+3. High-Level – Programmers do not need to manage low-level memory operations directly.
+4. Object-Oriented – Python supports classes and objects.
+5. Portable – Python programs can run on different operating systems.
+6. Open Source – Python is freely available.
+
+## 3. Variables in Python
+A variable is a name used to store a value. Python does not require explicit variable type declarations.
+
+Example:
+```python
+name = "Pallavi"
+age = 20
+marks = 85.5
+```
+
+## 4. Data Types in Python
+Python provides several built-in data types:
+
+- int – Stores whole numbers.
+- float – Stores decimal numbers.
+- str – Stores text.
+- bool – Stores True or False.
+- list – Stores an ordered, changeable collection.
+- tuple – Stores an ordered, unchangeable collection.
+- set – Stores unique elements.
+- dict – Stores key-value pairs.
+
+## 5. Operators in Python
+Operators are symbols used to perform operations on values and variables.
+
+Types:
+1. Arithmetic Operators – +, -, *, /, %, //, **
+2. Comparison Operators – ==, !=, >, <, >=, <=
+3. Logical Operators – and, or, not
+4. Assignment Operators – =, +=, -=, *=
+5. Membership Operators – in, not in
+
+Example:
+```python
+a = 10
+b = 5
+print(a + b)
+print(a > b)
+```
+
+## 6. Conditional Statements
+Conditional statements execute different blocks of code based on conditions.
+
+Python supports:
+- if
+- elif
+- else
+
+Example:
+```python
+marks = 75
+
+if marks >= 90:
+    print("A Grade")
+elif marks >= 60:
+    print("B Grade")
+else:
+    print("Needs Improvement")
+```
+
+## 7. Loops in Python
+Loops are used to execute a block of code repeatedly.
+
+Types:
+1. for loop – Iterates over a sequence.
+2. while loop – Repeats while a condition is True.
+
+Example:
+```python
+for i in range(1, 6):
+    print(i)
+```
+
+## 8. Functions in Python
+A function is a reusable block of code that performs a specific task. Functions are defined using the def keyword.
+
+Example:
+```python
+def add(a, b):
+    return a + b
+
+result = add(10, 20)
+print(result)
+```
+
+## 9. Lists in Python
+A list is an ordered and mutable collection. It allows duplicate values and different data types.
+
+Example:
+```python
+fruits = ["apple", "banana", "mango"]
+fruits.append("orange")
+print(fruits)
+```
+
+Common list methods:
+- append() – Adds an element.
+- remove() – Removes a specified element.
+- pop() – Removes an element by position.
+- sort() – Sorts the list.
+- reverse() – Reverses the list.
+
+## 10. Tuples in Python
+A tuple is an ordered and immutable collection. Once created, its elements cannot be changed.
+
+Example:
+```python
+numbers = (10, 20, 30)
+print(numbers[0])
+```
+
+## 11. Dictionaries in Python
+A dictionary stores data in key-value pairs. It is mutable and keys must be unique.
+
+Example:
+```python
+student = {
+    "name": "Ravi",
+    "age": 21,
+    "course": "Python"
+}
+
+print(student["name"])
+```
+
+## 12. Object-Oriented Programming
+Object-Oriented Programming (OOP) organizes programs using classes and objects.
+
+Important concepts:
+1. Class – A blueprint for creating objects.
+2. Object – An instance of a class.
+3. Inheritance – Allows a class to reuse another class's features.
+4. Polymorphism – Allows different objects to respond to the same method in different ways.
+5. Encapsulation – Combines data and methods in a class.
+6. Abstraction – Hides implementation details and exposes essential functionality.
+
+Example:
+```python
+class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def display(self):
+        print(self.name)
+
+s1 = Student("Ravi")
+s1.display()
+```
+
+## 13. Exception Handling
+Exception handling manages runtime errors so that a program can continue or end gracefully.
+
+Keywords:
+- try – Contains code that may cause an exception.
+- except – Handles an exception.
+- else – Runs if no exception occurs.
+- finally – Runs whether an exception occurs or not.
+
+Example:
+```python
+try:
+    result = 10 / 0
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+finally:
+    print("Program completed")
+```
+
+## 14. File Handling
+File handling allows Python programs to create, read, write, and append files.
+
+Common modes:
+- r – Read.
+- w – Write.
+- a – Append.
+- x – Create a new file.
+
+Example:
+```python
+with open("sample.txt", "w") as file:
+    file.write("Hello Python")
+
+with open("sample.txt", "r") as file:
+    print(file.read())
+```
+
+## 15. Modules in Python
+A module is a Python file containing reusable functions, classes, and variables. Modules can be imported using the import keyword.
+
+Example:
+```python
+import math
+
+print(math.sqrt(25))
+```
+
+## Conclusion
+Python is a versatile programming language with simple syntax and powerful features. Its support for functions, collections, OOP, exception handling, and modules makes it useful for many types of applications.
