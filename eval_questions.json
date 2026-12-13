@@ -1,0 +1,99 @@
+[
+  {
+    "id": 1,
+    "category": "Python",
+    "question": "What are the features of Python?",
+    "expected_keywords": [
+      "interpreted",
+      "high-level",
+      "object-oriented",
+      "portable"
+    ]
+  },
+  {
+    "id": 2,
+    "category": "Python",
+    "question": "What are the rules for naming Python variables?",
+    "expected_keywords": [
+      "letter",
+      "underscore",
+      "number",
+      "case-sensitive"
+    ]
+  },
+  {
+    "id": 3,
+    "category": "Python",
+    "question": "How is Python used in artificial intelligence and automation?",
+    "expected_keywords": [
+      "artificial intelligence",
+      "automation",
+      "applications"
+    ]
+  },
+  {
+    "id": 4,
+    "category": "Java",
+    "question": "What are the main features of Java?",
+    "expected_keywords": [
+      "platform independent",
+      "object-oriented",
+      "secure",
+      "robust"
+    ]
+  },
+  {
+    "id": 5,
+    "category": "Java",
+    "question": "Explain the Java compilation and execution process.",
+    "expected_keywords": [
+      "compiler",
+      "bytecode",
+      "class",
+      "JVM"
+    ]
+  },
+  {
+    "id": 6,
+    "category": "Java",
+    "question": "What are the applications of Java?",
+    "expected_keywords": [
+      "web development",
+      "desktop",
+      "cloud"
+    ]
+  },
+  {
+    "id": 7,
+    "category": "DBMS",
+    "question": "What are the advantages of DBMS?",
+    "expected_keywords": [
+      "data redundancy",
+      "security",
+      "consistency",
+      "backup"
+    ]
+  },
+  {
+    "id": 8,
+    "category": "DBMS",
+    "question": "What is a database?",
+    "expected_keywords": [
+      "organized",
+      "structured",
+      "queries",
+      "data sharing"
+    ]
+  },
+  {
+    "id": 9,
+    "category": "DBMS",
+    "question": "Give examples and applications of DBMS.",
+    "expected_keywords": [
+      "MySQL",
+      "Oracle",
+      "healthcare",
+      "e-commerce"
+    ]
+  }
+]

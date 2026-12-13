@@ -1,6 +1,22 @@
+# Environment and secrets
 .env
+.env.*
+
+# Virtual environment
 venv/
+.venv/
+
+# Python cache
 __pycache__/
 *.pyc
+
+# User data and generated cache
 conversation_history.json
 embeddings_cache.json
+feedback.json
+
+# Evaluation output
+evaluation_results.json
+
+# Streamlit
+.streamlit/secrets.toml
